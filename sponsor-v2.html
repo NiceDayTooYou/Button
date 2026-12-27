@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:title" content="赞助❤️欢迎投喂来者不拒"><meta property="og:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta property="og:type" content="website"><meta property="og:url" content="https://nice.199681.xyz/"><meta property="og:image" content="https://s1.imagehub.cc/images/2024/04/21/120aec687d7ce499f20e046c93e9e081.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="赞助❤️欢迎投喂来者不拒"><meta name="twitter:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta name="twitter:image" content="https://s1.imagehub.cc/images/2024/04/21/120aec687d7ce499f20e046c93e9e081.png"><title>Sponsor ❤️ Thanks</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:title" content="赞助❤️欢迎投喂来者不拒"><meta property="og:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta property="og:type" content="website"><meta property="og:url" content="https://nice.199681.xyz/"><meta property="og:image" content="https://nice.199681.xyz/wechat-qr.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="赞助❤️欢迎投喂来者不拒"><meta name="twitter:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta name="twitter:image" content="https://nice.199681.xyz/wechat-qr.png"><title>Sponsor ❤️ Thanks</title><style>
 :root{--bg:#f6f7fb;--fg:#172033;--card:rgba(255,255,255,.55);--line:rgba(255,255,255,.7)}
 @media(prefers-color-scheme:dark){:root{--bg:#070b18;--fg:#f4f6ff;--card:rgba(255,255,255,.1);--line:rgba(255,255,255,.25)}}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;overflow-x:hidden}
@@ -22,16 +22,16 @@ h1{font-size:clamp(30px,7vw,44px);margin:0 0 8px}.sub{opacity:.75;margin:0 0 26p
 footer{margin-top:30px;opacity:.75}footer a{color:inherit}
 .heart{position:fixed;z-index:5;pointer-events:none;font-size:22px;animation:rise 1.6s ease-out forwards}
 @keyframes rise{to{transform:translateY(-180px) rotate(24deg);opacity:0}}
-</style></head><body><canvas id="stars"></canvas><main>
+.card img{aspect-ratio:900/1230;object-fit:cover}</style></head><body><canvas id="stars"></canvas><main>
 <h1>Sponsor ❤️ Thanks</h1><p class="sub">赞助欢迎投喂</p>
 <div class="switch"><button data-pay="wechat" class="on">微信</button><button data-pay="alipay">支付宝</button></div>
-<div class="card" id="card"><img id="qr" loading="lazy" alt="微信收款码" src="https://s1.imagehub.cc/images/2024/04/21/120aec687d7ce499f20e046c93e9e081.png"></div>
+<div class="card" id="card"><img id="qr" loading="lazy" alt="微信收款码" src="wechat-qr.png"></div>
 <div class="amt"><button>¥5</button><button>¥10</button><button>¥20</button><button>¥50</button></div>
 <div class="actions"><button id="save">保存二维码</button><button id="copy">复制链接</button><button id="share">分享</button><button id="feed">已投喂 ❤️</button></div>
 <p id="thanks" aria-live="polite"></p>
 <footer><a href="https://www.199681.xyz">← 回主站 www.199681.xyz</a></footer></main>
 <script>
-var codes={wechat:{src:'https://s1.imagehub.cc/images/2024/04/21/120aec687d7ce499f20e046c93e9e081.png',alt:'微信收款码',name:'wechat-qr.png'},alipay:{src:'https://s1.imagehub.cc/images/2024/11/24/03238442358419320792b297952a6a7f.png',alt:'支付宝收款码',name:'alipay-qr.png'}};
+var codes={wechat:{src:'wechat-qr.png',alt:'微信收款码',name:'wechat-qr.png'},alipay:{src:'alipay-qr.png',alt:'支付宝收款码',name:'alipay-qr.png'}};
 var cur='wechat',qr=document.getElementById('qr'),card=document.getElementById('card'),thanks=document.getElementById('thanks');
 document.querySelectorAll('.switch button').forEach(function(b){b.onclick=function(){if(b.dataset.pay===cur)return;cur=b.dataset.pay;document.querySelectorAll('.switch button').forEach(function(x){x.classList.toggle('on',x===b)});card.classList.add('flip');setTimeout(function(){qr.src=codes[cur].src;qr.alt=codes[cur].alt;card.classList.remove('flip')},180)}});
 document.querySelectorAll('.amt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.amt button').forEach(function(x){x.classList.toggle('on',x===b)});thanks.textContent='已选 '+b.textContent+'，扫码时填写即可 ❤️'}});
