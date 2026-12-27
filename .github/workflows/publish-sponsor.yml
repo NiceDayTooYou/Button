@@ -14,14 +14,13 @@ jobs:
         run: |
           python3 - <<'PY'
           s=open('sponsor-v2.html').read()
-          css='''<style>#qrCard>*:not(img),.card>*:not(img),.qr-card>*:not(img),.tilt>*:not(img){display:none!important;opacity:0!important}</style>'''
-          if 'hide-card-overlays' not in s:
-              s=s.replace('</body>','<!--hide-card-overlays-->'+css+'</body>')
+          s=s.replace('wechat-qr.png"','wechat-qr.png?v=2"').replace("wechat-qr.png'","wechat-qr.png?v=2'")
+          s=s.replace('alipay-qr.png"','alipay-qr.png?v=2"').replace("alipay-qr.png'","alipay-qr.png?v=2'")
           open('sponsor-v2.html','w').write(s)
           PY
           cp sponsor-v2.html index.html
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add sponsor-v2.html index.html
-          git commit -m "Hide card overlays" || echo "nothing"
+          git commit -m "QR cache bust v2" || echo "nothing"
           git push origin main
