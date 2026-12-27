@@ -60,6 +60,11 @@ body::before{content:'';position:fixed;inset:-20%;z-index:0;pointer-events:none;
 .card.wechat{box-shadow:0 24px 70px rgba(34,197,94,.45),inset 0 1px 0 rgba(255,255,255,.8)}
 .card.alipay{box-shadow:0 24px 70px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,255,.8)}
 @media(prefers-reduced-motion:reduce){body::before,.card::after{animation:none}}
+<style>.counter{display:inline-flex;align-items:center;gap:.45em;margin-top:18px;padding:10px 22px;border-radius:999px;font-weight:700;background:var(--card);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.9)}.digit{display:inline-block;height:1.25em;overflow:hidden;vertical-align:-.28em}.digit i{display:block;font-style:normal;line-height:1.25em;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.counter.pop{animation:pop2 .6s ease}@keyframes pop2{40%{transform:scale(1.06);box-shadow:0 0 28px rgba(96,200,255,.55)}}</style><script>
+(function(){var el=document.createElement('div');el.className='counter';el.innerHTML='👁 已有 <span id="cnt">—</span> 人来过';document.querySelector('footer').after(el);var box=document.getElementById('cnt');
+function show(n){box.textContent='';String(n).split('').forEach(function(d){var s=document.createElement('span');s.className='digit';var i=document.createElement('i');i.innerHTML='0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9';s.appendChild(i);box.appendChild(s);requestAnimationFrame(function(){i.style.transform='translateY(-'+(d*1.25)+'em)'})});el.classList.add('pop')}
+fetch('https://abacus.jasoncameron.dev/hit/nice-199681-xyz-sponsor/visits').then(function(r){return r.json()}).then(function(j){show(j.value)}).catch(function(){var n=(+localStorage.getItem('sponsorVisits')||0)+1;localStorage.setItem('sponsorVisits',n);show(n);el.title='本地计数'})})();
+</script>
 <style>
 body::after{content:'';position:fixed;left:50%;top:42%;width:520px;height:520px;transform:translate(-50%,-50%);z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(190,220,255,.22),rgba(140,180,255,.08) 42%,transparent 68%);filter:blur(10px)}
 h1 span{display:inline-block;opacity:0;transform:translateY(18px);animation:pop .7s ease forwards}
