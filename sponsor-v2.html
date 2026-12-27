@@ -108,3 +108,22 @@ document.querySelectorAll('.switch button').forEach(function(b){b.addEventListen
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){addEventListener('mousemove',function(e){document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px');var r=cardEl.getBoundingClientRect();cardEl.style.setProperty('--hx',((e.clientX-r.left)/r.width*100)+'%');cardEl.style.setProperty('--hy',((e.clientY-r.top)/r.height*100)+'%')})}
 </script>
 <style>@keyframes jelly{0%{transform:scale(1,1)}25%{transform:scale(.92,1.08)}45%{transform:scale(1.08,.92)}65%{transform:scale(.97,1.04)}82%{transform:scale(1.03,.98)}100%{transform:scale(1,1)}}.jelly{animation:jelly .6s ease}@media(prefers-reduced-motion:reduce){.jelly{animation:none}}</style><script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.amt button,#feed,footer a,.switch button').forEach(function(b){b.addEventListener('click',function(){b.classList.remove('jelly');void b.offsetWidth;b.classList.add('jelly')})})}</script>
+<style>
+.digit{background:#111;border-radius:4px;padding:0 3px;margin:0 1px;box-shadow:inset 0 -1px 0 rgba(255,255,255,.35)}
+.cradle{display:flex;justify-content:center;gap:2px;height:44px;margin:10px auto 0}.cradle i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9ca3af 55%,#374151);position:relative;transform-origin:50% -26px}.cradle i::before{content:'';position:absolute;left:50%;bottom:100%;width:1px;height:26px;background:rgba(255,255,255,.55)}.cradle.go i:first-child{animation:swingL .9s ease-in-out}.cradle.go i:last-child{animation:swingR .9s ease-in-out .45s}
+@keyframes swingL{0%,100%{transform:rotate(0)}30%{transform:rotate(38deg)}60%{transform:rotate(-6deg)}}
+@keyframes swingR{0%,100%{transform:rotate(0)}30%{transform:rotate(-38deg)}60%{transform:rotate(6deg)}}
+.sliderWrap{max-width:340px;margin:8px auto}.sliderWrap input{width:100%;accent-color:#f97316;height:28px;transition:transform .35s cubic-bezier(.2,2.2,.4,1)}.sliderWrap input:active{transform:scaleY(1.6)}
+#lens{position:absolute;width:110px;height:110px;border-radius:50% 50% 50% 8px;pointer-events:none;z-index:6;opacity:0;transform:translate(-50%,-50%) rotate(-45deg);background:rgba(255,255,255,.14);backdrop-filter:blur(1px) saturate(160%);-webkit-backdrop-filter:blur(1px) saturate(160%);border:2px solid rgba(255,255,255,.75);box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 0 24px rgba(255,255,255,.5);transition:opacity .2s}#lens.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.cradle i{animation:none!important}}
+</style><script>
+(function(){var cradle=document.createElement('div');cradle.className='cradle';cradle.innerHTML='<i></i><i></i><i></i><i></i><i></i>';document.querySelector('.switch').after(cradle);
+document.querySelectorAll('.switch button').forEach(function(b){b.addEventListener('click',function(){cradle.classList.remove('go');void cradle.offsetWidth;cradle.classList.add('go')})});
+var wrap=document.createElement('div');wrap.className='sliderWrap';wrap.innerHTML='<input type="range" min="5" max="100" step="5" value="10" aria-label="赞助金额">';document.querySelector('.amt').after(wrap);var range=wrap.querySelector('input');
+range.addEventListener('input',function(){var v=+range.value,tiers=[5,10,20,50],near=tiers.reduce(function(a,b){return Math.abs(b-v)<Math.abs(a-v)?b:a});document.querySelectorAll('.amt button').forEach(function(b){b.classList.toggle('on',b.textContent==='¥'+near)});document.getElementById('thanks').textContent='已选 ¥'+v+'，扫码时填写即可 ❤️'});
+var card=document.getElementById('card'),lens=document.createElement('div');lens.id='lens';card.appendChild(lens);var timer;
+function showLens(e){var r=card.getBoundingClientRect();lens.style.left=(e.clientX-r.left)+'px';lens.style.top=(e.clientY-r.top)+'px';lens.classList.add('on')}
+card.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')showLens(e)});
+card.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){timer=setTimeout(function(){showLens(e)},450)}});
+['pointerleave','pointerup','pointercancel'].forEach(function(ev){card.addEventListener(ev,function(){clearTimeout(timer);lens.classList.remove('on')})})})();
+</script>
