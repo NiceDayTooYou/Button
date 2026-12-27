@@ -14,8 +14,8 @@ jobs:
         run: |
           python3 - <<'PY'
           s=open('sponsor-v2.html').read()
-          frame='''<style>.card{padding:22px!important;border-radius:10px!important;background:linear-gradient(145deg,#6b4a1f,#d4af37 18%,#8a6220 36%,#f3d27a 52%,#7a5518 70%,#c9972f 88%,#5c3d12)!important;box-shadow:inset 0 0 0 3px #3d2708,inset 0 0 0 7px #e8c766,inset 0 0 0 11px #7a5518,inset 0 0 26px rgba(0,0,0,.65),0 26px 60px rgba(0,0,0,.75),0 0 42px rgba(212,175,55,.28)!important;position:relative}.card::before{content:"";position:absolute;inset:9px;border:2px solid rgba(255,236,170,.75);border-radius:6px;box-shadow:inset 0 0 0 2px rgba(90,60,10,.8),inset 0 0 18px rgba(0,0,0,.45);pointer-events:none;z-index:6}.card::after{content:"✦";position:absolute;top:-4px;left:50%;transform:translateX(-50%);color:#ffe9a8;text-shadow:0 1px 2px #000,0 0 10px #d4af37;font-size:20px;z-index:7}.card img{border-radius:4px;box-shadow:inset 0 0 20px rgba(0,0,0,.35)}</style>'''
-          if '✦' not in s:
+          frame='''<style>#qrCard,.card,.qr-card{padding:24px!important;border:6px ridge #d4af37!important;border-radius:8px!important;background:linear-gradient(145deg,#6b4a1f,#d4af37 18%,#8a6220 36%,#f3d27a 52%,#7a5518 70%,#c9972f 88%,#5c3d12)!important;box-shadow:inset 0 0 0 3px #3d2708,inset 0 0 0 8px #e8c766,inset 0 0 0 12px #7a5518,inset 0 0 28px rgba(0,0,0,.65),0 26px 60px rgba(0,0,0,.75),0 0 44px rgba(212,175,55,.3)!important;outline:3px solid #4a320c!important;outline-offset:4px}</style>'''
+          if 'ridge #d4af37' not in s:
               s=s.replace('</body>',frame+'</body>')
           open('sponsor-v2.html','w').write(s)
           PY
@@ -23,5 +23,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add sponsor-v2.html index.html
-          git commit -m "Add oil painting gold frame" || echo "nothing"
+          git commit -m "Strengthen gold frame" || echo "nothing"
           git push origin main
