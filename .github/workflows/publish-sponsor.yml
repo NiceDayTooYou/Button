@@ -29,3 +29,4 @@ jobs:
           git push origin main
 # sync counter
 # sync jelly
+# sync physical
