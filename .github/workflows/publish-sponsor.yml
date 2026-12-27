@@ -14,19 +14,16 @@ jobs:
         run: |
           python3 - <<'PY'
           s=open('sponsor-v2.html').read()
-          meta='''<meta property="og:title" content="赞助❤️欢迎投喂来者不拒"><meta property="og:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta property="og:type" content="website"><meta property="og:url" content="https://nice.199681.xyz/"><meta property="og:image" content="https://s1.imagehub.cc/images/2024/04/21/120aec687d7ce499f20e046c93e9e081.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="赞助❤️欢迎投喂来者不拒"><meta name="twitter:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta name="twitter:image" content="https://s1.imagehub.cc/images/2024/04/21/120aec687d7ce499f20e046c93e9e081.png">'''
-          if 'og:title' not in s:
-              s=s.replace('<title>',meta+'<title>',1)
-          s=s.replace('function frame(t){', 'function frame(t){if(document.hidden){requestAnimationFrame(frame);return}',1)
+          s=s.replace('https://s1.imagehub.cc/images/2024/04/21/120aec687d7ce499f20e046c93e9e081.png','wechat-qr.png')
+          s=s.replace('https://s1.imagehub.cc/images/2024/11/24/03238442358419320792b297952a6a7f.png','alipay-qr.png')
+          s=s.replace('content="wechat-qr.png"','content="https://nice.199681.xyz/wechat-qr.png"')
+          if '.card img{aspect-ratio' not in s:
+              s=s.replace('</style>','.card img{aspect-ratio:900/1230;object-fit:cover}</style>',1)
           open('sponsor-v2.html','w').write(s)
           PY
-          test -f index-old.html || cp index.html index-old.html
           cp sponsor-v2.html index.html
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add sponsor-v2.html index.html index-old.html
-          git commit -m "Publish sponsor page as index" || echo "nothing"
+          git add sponsor-v2.html index.html
+          git commit -m "Use new QR codes" || echo "nothing"
           git push origin main
-# sync counter
-# sync jelly
-# sync physical
