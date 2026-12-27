@@ -14,14 +14,14 @@ jobs:
         run: |
           python3 - <<'PY'
           s=open('sponsor-v2.html').read()
-          frame='''<style>img[alt*="收款码"]{padding:0!important;background:#fff!important;border:18px solid #b8860b!important;border-image:linear-gradient(145deg,#6b4a1f,#d4af37 20%,#8a6220 40%,#f3d27a 55%,#7a5518 75%,#c9972f) 1!important;outline:3px solid #4a320c!important;outline-offset:5px;border-radius:2px!important;box-shadow:0 0 0 6px #e8c766,0 26px 60px rgba(0,0,0,.75),0 0 44px rgba(212,175,55,.35)!important}</style>'''
-          if 'border-image:linear-gradient' not in s:
-              s=s.replace('</body>',frame+'</body>')
+          css='''<style>.aurora,.spot,.spotlight,.flow,.holo,.shine,.glare,.rainbow{display:none!important;opacity:0!important}body::before,body::after,.card::before,.card::after,#qrCard::before,#qrCard::after,.qr-card::before,.qr-card::after{content:none!important;display:none!important;background:none!important;animation:none!important}</style>'''
+          if 'no-green-lines' not in s:
+              s=s.replace('</body>','<!--no-green-lines-->'+css+'</body>')
           open('sponsor-v2.html','w').write(s)
           PY
           cp sponsor-v2.html index.html
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add sponsor-v2.html index.html
-          git commit -m "Fix gold frame" || echo "nothing"
+          git commit -m "Remove green lines" || echo "nothing"
           git push origin main
