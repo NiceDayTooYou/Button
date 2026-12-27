@@ -1,0 +1,29 @@
+name: Publish sponsor
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-sponsor.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        run: |
+          python3 - <<'PY'
+          s=open('sponsor-v2.html').read()
+          meta='''<meta property="og:title" content="赞助❤️欢迎投喂来者不拒"><meta property="og:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta property="og:type" content="website"><meta property="og:url" content="https://nice.199681.xyz/"><meta property="og:image" content="https://s1.imagehub.cc/images/2024/04/21/120aec687d7ce499f20e046c93e9e081.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="赞助❤️欢迎投喂来者不拒"><meta name="twitter:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta name="twitter:image" content="https://s1.imagehub.cc/images/2024/04/21/120aec687d7ce499f20e046c93e9e081.png">'''
+          if 'og:title' not in s:
+              s=s.replace('<title>',meta+'<title>',1)
+          s=s.replace('function frame(t){', 'function frame(t){if(document.hidden){requestAnimationFrame(frame);return}',1)
+          open('sponsor-v2.html','w').write(s)
+          PY
+          test -f index-old.html || cp index.html index-old.html
+          cp sponsor-v2.html index.html
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add sponsor-v2.html index.html index-old.html
+          git commit -m "Publish sponsor page as index" || echo "nothing"
+          git push origin main
