@@ -28,3 +28,4 @@ jobs:
           git commit -m "Publish sponsor page as index" || echo "nothing"
           git push origin main
 # sync counter
+# sync jelly
