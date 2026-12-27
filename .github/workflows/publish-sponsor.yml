@@ -14,13 +14,14 @@ jobs:
         run: |
           python3 - <<'PY'
           s=open('sponsor-v2.html').read()
-          s=s.replace('wechat-qr.png"','wechat-qr.png?v=2"').replace("wechat-qr.png'","wechat-qr.png?v=2'")
-          s=s.replace('alipay-qr.png"','alipay-qr.png?v=2"').replace("alipay-qr.png'","alipay-qr.png?v=2'")
+          js='''<script>document.querySelectorAll('section,div,aside').forEach(e=>{if(e.children.length<8&&/感谢投喂|虚位以待/.test(e.textContent))e.remove()})</script>'''
+          if '虚位以待' in s and 'e.remove()' not in s:
+              s=s.replace('</body>',js+'</body>')
           open('sponsor-v2.html','w').write(s)
           PY
           cp sponsor-v2.html index.html
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add sponsor-v2.html index.html
-          git commit -m "QR cache bust v2" || echo "nothing"
+          git commit -m "Remove sponsor wall" || echo "nothing"
           git push origin main
