@@ -26,3 +26,4 @@ jobs:
           git add sponsor-v2.html index.html
           git commit -m "Restore glass capsule buttons" || echo "nothing"
           git push origin main
+# sync apple glass cradle heart wand to index
