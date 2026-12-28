@@ -1,4 +1,5 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:title" content="赞助❤️欢迎投喂来者不拒"><meta property="og:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta property="og:type" content="website"><meta property="og:url" content="https://nice.199681.xyz/"><meta property="og:image" content="https://nice.199681.xyz/wechat-qr.png?v=2"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="赞助❤️欢迎投喂来者不拒"><meta name="twitter:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta name="twitter:image" content="https://nice.199681.xyz/wechat-qr.png?v=2"><title>Sponsor ❤️ Thanks</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:title" content="赞助❤️欢迎投喂来者不拒"><meta property="og:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta property="og:type" content="website"><meta property="og:url" content="https://nice.199681.xyz/"><meta property="og:image" content="https://nice.199681.xyz/wechat-qr.png?v=2"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="赞助❤️欢迎投喂来者不拒"><meta name="twitter:description" content="Sponsor ❤️ Thanks，赞助欢迎投喂"><meta name="twitter:image" content="https://nice.199681.xyz/wechat-qr.png?v=2"><title>Sponsor ❤️ Thanks</title><!-- 代码分区：背景/标题/切换/全息卡/按钮/计数器 -->
+<style>
 :root{--bg:#f6f7fb;--fg:#172033;--card:rgba(255,255,255,.55);--line:rgba(255,255,255,.7)}
 @media(prefers-color-scheme:dark){:root{--bg:#070b18;--fg:#f4f6ff;--card:rgba(255,255,255,.1);--line:rgba(255,255,255,.25)}}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;overflow-x:hidden}
@@ -6,15 +7,11 @@
 main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:48px 20px 32px;text-align:center}
 h1{font-size:clamp(30px,7vw,44px);margin:0 0 8px}.sub{opacity:.75;margin:0 0 26px}
 .switch{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:var(--card);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.8)}
-.switch button,.amt button,.actions button{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:999px;padding:10px 22px;background:transparent;color:var(--fg);transition:.25s}
 .switch button.on{background:linear-gradient(180deg,#5eead4,#22c55e);color:#fff;box-shadow:0 8px 20px rgba(34,197,94,.4),inset 0 1px 0 rgba(255,255,255,.9)}
 .switch button[data-pay=alipay].on{background:linear-gradient(180deg,#60a5fa,#2563eb);box-shadow:0 8px 20px rgba(37,99,235,.4),inset 0 1px 0 rgba(255,255,255,.9)}
 .card{margin:28px auto 18px;max-width:340px;padding:18px;border-radius:28px;background:var(--card);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .35s,opacity .35s;transform-style:preserve-3d}
 .card.flip{opacity:.2;transform:rotateY(90deg) scale(.96)}
 .card img{width:100%;height:auto;display:block;border-radius:18px}
-.amt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
-.amt button{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line)}
-.amt button.on{background:linear-gradient(180deg,#fbbf24,#f97316);color:#fff;box-shadow:0 8px 20px rgba(249,115,22,.4),inset 0 1px 0 rgba(255,255,255,.9)}
 .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .actions button{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line)}
 #feed{background:linear-gradient(180deg,#fb7185,#e11d48);color:#fff;box-shadow:0 10px 24px rgba(225,29,72,.4),inset 0 1px 0 rgba(255,255,255,.9)}
@@ -26,7 +23,7 @@ footer{margin-top:30px;opacity:.75}footer a{color:inherit}
 <h1>Sponsor ❤️ Thanks</h1><p class="sub">赞助欢迎投喂</p>
 <div class="switch"><button data-pay="wechat" class="on">微信</button><button data-pay="alipay">支付宝</button></div>
 <div class="card" id="card"><img id="qr" loading="lazy" alt="微信收款码" src="wechat-qr.png?v=2"></div>
-<div class="amt"><button>¥5</button><button>¥10</button><button>¥20</button><button>¥50</button></div>
+
 <div class="actions"><button id="save">保存二维码</button><button id="copy">复制链接</button><button id="share">分享</button><button id="feed">已投喂 ❤️</button></div>
 <p id="thanks" aria-live="polite"></p>
 <footer><a href="https://www.199681.xyz">← 回主站 www.199681.xyz</a></footer></main>
@@ -34,7 +31,6 @@ footer{margin-top:30px;opacity:.75}footer a{color:inherit}
 var codes={wechat:{src:'wechat-qr.png?v=2',alt:'微信收款码',name:'wechat-qr.png?v=2'},alipay:{src:'alipay-qr.png?v=2',alt:'支付宝收款码',name:'alipay-qr.png?v=2'}};
 var cur='wechat',qr=document.getElementById('qr'),card=document.getElementById('card'),thanks=document.getElementById('thanks');
 document.querySelectorAll('.switch button').forEach(function(b){b.onclick=function(){if(b.dataset.pay===cur)return;cur=b.dataset.pay;document.querySelectorAll('.switch button').forEach(function(x){x.classList.toggle('on',x===b)});card.classList.add('flip');setTimeout(function(){qr.src=codes[cur].src;qr.alt=codes[cur].alt;card.classList.remove('flip')},180)}});
-document.querySelectorAll('.amt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.amt button').forEach(function(x){x.classList.toggle('on',x===b)});thanks.textContent='已选 '+b.textContent+'，扫码时填写即可 ❤️'}});
 document.getElementById('save').onclick=function(){var a=document.createElement('a');a.href=codes[cur].src;a.download=codes[cur].name;a.target='_blank';a.click()};
 function copyLink(){if(navigator.clipboard)return navigator.clipboard.writeText(location.href);var t=document.createElement('textarea');t.value=location.href;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();return Promise.resolve()}
 document.getElementById('copy').onclick=function(){copyLink().then(function(){thanks.textContent='链接已复制 ❤️'})};
@@ -69,12 +65,9 @@ fetch('https://abacus.jasoncameron.dev/hit/nice-199681-xyz-sponsor/visits').then
 body::after{content:'';position:fixed;left:50%;top:42%;width:520px;height:520px;transform:translate(-50%,-50%);z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(190,220,255,.22),rgba(140,180,255,.08) 42%,transparent 68%);filter:blur(10px)}
 h1 span{display:inline-block;opacity:0;transform:translateY(18px);animation:pop .7s ease forwards}
 @keyframes pop{to{opacity:1;transform:none}}
-.wall{margin:34px auto 0;max-width:460px;padding:22px;border-radius:24px;background:var(--card);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.7)}
-.wall h2{margin:0 0 10px;font-size:22px}.wall p{opacity:.8}.wall ul{list-style:none;margin:14px 0 0;padding:0;max-height:132px;overflow:auto}.wall li{padding:9px 12px;margin:8px 0;border-radius:999px;background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.35);opacity:.75}
 @media(prefers-reduced-motion:reduce){h1 span{opacity:1;transform:none;animation:none}}
 </style><script>
 (function(){var h=document.querySelector('h1');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var t=h.textContent;h.textContent='';Array.from(t).forEach(function(ch,i){var s=document.createElement('span');s.textContent=ch===' '?' ':ch;s.style.animationDelay=(i*.06)+'s';h.appendChild(s)})}
-var wall=document.createElement('section');wall.className='wall';wall.innerHTML='<h2>感谢投喂 ❤️</h2><p>虚位以待，第一个投喂的人会出现在这里</p><ul><li>示例条目 · 感谢支持</li><li>示例条目 · 虚位以待</li></ul>';document.querySelector('footer').before(wall);
 var paused=false;document.addEventListener('visibilitychange',function(){paused=document.hidden;var c=document.getElementById('hyper');if(c)c.style.visibility=paused?'hidden':'visible'});})();
 </script>
 <style>:root{--bg:#000;--fg:#f4f6ff;--card:rgba(255,255,255,.1);--line:rgba(255,255,255,.28)}body{background:#000!important;color:#f4f6ff}body::before{opacity:.12!important}#stars{display:none}#hyper{position:fixed;inset:0;z-index:0;pointer-events:none;background:#000}main{z-index:2}</style><script>
@@ -107,24 +100,19 @@ var cardEl=document.getElementById('card');cardEl.classList.add('wechat');
 document.querySelectorAll('.switch button').forEach(function(b){b.addEventListener('click',function(){cardEl.classList.toggle('wechat',b.dataset.pay==='wechat');cardEl.classList.toggle('alipay',b.dataset.pay==='alipay')})});
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){addEventListener('mousemove',function(e){document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px');var r=cardEl.getBoundingClientRect();cardEl.style.setProperty('--hx',((e.clientX-r.left)/r.width*100)+'%');cardEl.style.setProperty('--hy',((e.clientY-r.top)/r.height*100)+'%')})}
 </script>
-<style>@keyframes jelly{0%{transform:scale(1,1)}25%{transform:scale(.92,1.08)}45%{transform:scale(1.08,.92)}65%{transform:scale(.97,1.04)}82%{transform:scale(1.03,.98)}100%{transform:scale(1,1)}}.jelly{animation:jelly .6s ease}@media(prefers-reduced-motion:reduce){.jelly{animation:none}}</style><script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.amt button,#feed,footer a,.switch button').forEach(function(b){b.addEventListener('click',function(){b.classList.remove('jelly');void b.offsetWidth;b.classList.add('jelly')})})}</script>
 <style>
 .digit{background:#111;border-radius:4px;padding:0 3px;margin:0 1px;box-shadow:inset 0 -1px 0 rgba(255,255,255,.35)}
 .cradle{display:flex;justify-content:center;gap:2px;height:44px;margin:10px auto 0}.cradle i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9ca3af 55%,#374151);position:relative;transform-origin:50% -26px}.cradle i::before{content:'';position:absolute;left:50%;bottom:100%;width:1px;height:26px;background:rgba(255,255,255,.55)}.cradle.go i:first-child{animation:swingL .9s ease-in-out}.cradle.go i:last-child{animation:swingR .9s ease-in-out .45s}
 @keyframes swingL{0%,100%{transform:rotate(0)}30%{transform:rotate(38deg)}60%{transform:rotate(-6deg)}}
 @keyframes swingR{0%,100%{transform:rotate(0)}30%{transform:rotate(-38deg)}60%{transform:rotate(6deg)}}
-.sliderWrap{max-width:340px;margin:8px auto}.sliderWrap input{width:100%;accent-color:#f97316;height:28px;transition:transform .35s cubic-bezier(.2,2.2,.4,1)}.sliderWrap input:active{transform:scaleY(1.6)}
 #lens{position:absolute;width:110px;height:110px;border-radius:50% 50% 50% 8px;pointer-events:none;z-index:6;opacity:0;transform:translate(-50%,-50%) rotate(-45deg);background:rgba(255,255,255,.14);backdrop-filter:blur(1px) saturate(160%);-webkit-backdrop-filter:blur(1px) saturate(160%);border:2px solid rgba(255,255,255,.75);box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 0 24px rgba(255,255,255,.5);transition:opacity .2s}#lens.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.cradle i{animation:none!important}}
 </style><script>
 (function(){var cradle=document.createElement('div');cradle.className='cradle';cradle.innerHTML='<i></i><i></i><i></i><i></i><i></i>';document.querySelector('.switch').after(cradle);
 document.querySelectorAll('.switch button').forEach(function(b){b.addEventListener('click',function(){cradle.classList.remove('go');void cradle.offsetWidth;cradle.classList.add('go')})});
-var wrap=document.createElement('div');wrap.className='sliderWrap';wrap.innerHTML='<input type="range" min="5" max="100" step="5" value="10" aria-label="赞助金额">';document.querySelector('.amt').after(wrap);var range=wrap.querySelector('input');
-range.addEventListener('input',function(){var v=+range.value,tiers=[5,10,20,50],near=tiers.reduce(function(a,b){return Math.abs(b-v)<Math.abs(a-v)?b:a});document.querySelectorAll('.amt button').forEach(function(b){b.classList.toggle('on',b.textContent==='¥'+near)});document.getElementById('thanks').textContent='已选 ¥'+v+'，扫码时填写即可 ❤️'});
 var card=document.getElementById('card'),lens=document.createElement('div');lens.id='lens';card.appendChild(lens);var timer;
 function showLens(e){var r=card.getBoundingClientRect();lens.style.left=(e.clientX-r.left)+'px';lens.style.top=(e.clientY-r.top)+'px';lens.classList.add('on')}
 card.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')showLens(e)});
 card.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'){timer=setTimeout(function(){showLens(e)},450)}});
 ['pointerleave','pointerup','pointercancel'].forEach(function(ev){card.addEventListener(ev,function(){clearTimeout(timer);lens.classList.remove('on')})})})();
 </script>
-<style>img[alt*="收款码"]{clip-path:inset(3.5% 3.5% 3.5% 3.5%)}</style><script>setInterval(()=>{document.querySelectorAll('h1,h2,h3,p,div,section').forEach(e=>{if(/感谢投喂|虚位以待/.test(e.textContent)&&e.textContent.length<120){let t=e.closest('section')||e.parentElement;if(t)t.remove()}})},300)</script><script>setInterval(()=>{document.querySelectorAll('button,input[type=range]').forEach(e=>{if(/^[¥￥]?(5|10|20|50)$/.test(e.textContent.trim())||e.type==='range'){(e.closest('.amounts,.amount,.slider,.range')||e).remove()}})},300)</script>
