@@ -13,16 +13,19 @@ jobs:
       - name: Publish
         run: |
           python3 - <<'PY'
-          # 整理：删除金额档位与橡皮筋滑块残留，保留其余功能
+          # ===== 代码整理：删除金额/滑块/名单墙残留 =====
+          import re
           s=open('sponsor-v2.html').read()
-          add='''<script>setInterval(()=>{document.querySelectorAll('button,input[type=range]').forEach(e=>{if(/^[¥￥]?(5|10|20|50)$/.test(e.textContent.trim())||e.type==='range'){(e.closest('.amounts,.amount,.slider,.range')||e).remove()}})},300)</script>'''
-          if 'amounts,.amount' not in s:
-              s=s+add
+          s=re.sub(r'<div class="amt">.*?</div>','',s,flags=re.S)
+          lines=[l for l in s.splitlines() if not any(k in l for k in ['.amt','.wall','.sliderWrap','var wall=','var wrap=','setInterval(()=>{document.querySelectorAll'])]
+          s='\n'.join(lines)
+          if '代码分区' not in s:
+              s=s.replace('<style>','<!-- 代码分区：背景/标题/切换/全息卡/按钮/计数器 -->\n<style>',1)
           open('sponsor-v2.html','w').write(s)
           PY
           cp sponsor-v2.html index.html
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add sponsor-v2.html index.html
-          git commit -m "Remove amount buttons and slider" || echo "nothing"
+          git commit -m "Clean up sponsor page" || echo "nothing"
           git push origin main
