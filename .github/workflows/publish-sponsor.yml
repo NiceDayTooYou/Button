@@ -13,19 +13,16 @@ jobs:
       - name: Publish
         run: |
           python3 - <<'PY'
-          # ===== 代码整理：删除金额/滑块/名单墙残留 =====
-          import re
+          # ===== 按钮：液态玻璃胶囊 =====
           s=open('sponsor-v2.html').read()
-          s=re.sub(r'<div class="amt">.*?</div>','',s,flags=re.S)
-          lines=[l for l in s.splitlines() if not any(k in l for k in ['.amt','.wall','.sliderWrap','var wall=','var wrap=','setInterval(()=>{document.querySelectorAll'])]
-          s='\n'.join(lines)
-          if '代码分区' not in s:
-              s=s.replace('<style>','<!-- 代码分区：背景/标题/切换/全息卡/按钮/计数器 -->\n<style>',1)
+          css='''<style>button,.btn,a[href="https://www.199681.xyz"],.counter,.visits{display:inline-flex;align-items:center;gap:6px;padding:10px 22px!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08))!important;backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.45)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -8px 16px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.45)!important;color:#fff!important;font-weight:600;transition:transform .25s,box-shadow .25s}button:hover,.btn:hover{transform:translateY(-2px)}button:active{transform:scale(.96)}button.on[data-pay="wechat"],button.active[data-pay="wechat"]{background:linear-gradient(180deg,#2ee06f,#07c160)!important}button.on[data-pay="alipay"],button.active[data-pay="alipay"]{background:linear-gradient(180deg,#4da3ff,#1677ff)!important}</style>'''
+          if '液态玻璃胶囊恢复' not in s:
+              s=s.replace('</body>','<!--液态玻璃胶囊恢复-->'+css+'</body>')
           open('sponsor-v2.html','w').write(s)
           PY
           cp sponsor-v2.html index.html
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add sponsor-v2.html index.html
-          git commit -m "Clean up sponsor page" || echo "nothing"
+          git commit -m "Restore glass capsule buttons" || echo "nothing"
           git push origin main
