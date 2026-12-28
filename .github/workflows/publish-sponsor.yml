@@ -13,9 +13,10 @@ jobs:
       - name: Publish
         run: |
           python3 - <<'PY'
+          # 整理：删除金额档位与橡皮筋滑块残留，保留其余功能
           s=open('sponsor-v2.html').read()
-          add='''<style>img[alt*="收款码"]{clip-path:inset(3.5% 3.5% 3.5% 3.5%)}</style><script>setInterval(()=>{document.querySelectorAll('h1,h2,h3,p,div,section').forEach(e=>{if(/感谢投喂|虚位以待/.test(e.textContent)&&e.textContent.length<120){let t=e.closest('section')||e.parentElement;if(t)t.remove()}})},300)</script>'''
-          if 'clip-path:inset(3.5%' not in s:
+          add='''<script>setInterval(()=>{document.querySelectorAll('button,input[type=range]').forEach(e=>{if(/^[¥￥]?(5|10|20|50)$/.test(e.textContent.trim())||e.type==='range'){(e.closest('.amounts,.amount,.slider,.range')||e).remove()}})},300)</script>'''
+          if 'amounts,.amount' not in s:
               s=s+add
           open('sponsor-v2.html','w').write(s)
           PY
@@ -23,5 +24,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add sponsor-v2.html index.html
-          git commit -m "Remove wall and clip QR edges" || echo "nothing"
+          git commit -m "Remove amount buttons and slider" || echo "nothing"
           git push origin main
